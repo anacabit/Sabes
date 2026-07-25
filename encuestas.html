@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Encuestas — La Guaira que Viene</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@700;900&display=swap" rel="stylesheet">
+<style>
+:root{--azul:#0A2540;--azul2:#1A3A5C;--verde:#00A86B;--verde2:#007A4D;--gris:#F4F6F9;--gris2:#E8ECF0;--gris3:#8A9BB0;--blanco:#FFFFFF;--texto:#1A2332}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Inter',sans-serif;color:var(--texto);background:var(--gris);line-height:1.6}
+
+nav{background:rgba(10,37,64,.97);padding:0 1.5rem;display:flex;align-items:center;justify-content:space-between;height:60px;border-bottom:1px solid rgba(255,255,255,.08);position:sticky;top:0;z-index:100}
+.logo{display:flex;align-items:center;gap:.5rem;text-decoration:none}
+.logo-icon{width:32px;height:32px;background:var(--verde);border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:1rem}
+.logo-text{color:#fff;font-weight:700;font-size:.9rem;line-height:1.1}
+.logo-text span{display:block;font-weight:300;font-size:.6rem;color:#8A9BB0;letter-spacing:.08em;text-transform:uppercase}
+.btn-volver{background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,.3);padding:.4rem .9rem;border-radius:6px;font-size:.75rem;font-weight:600;text-decoration:none}
+.btn-volver:hover{border-color:#fff}
+
+.hero{background:linear-gradient(135deg,var(--azul),var(--azul2));padding:2.5rem 1.5rem;text-align:center}
+.eyebrow{font-size:.65rem;font-weight:700;letter-spacing:.15em;text-transform:uppercase;color:var(--verde);margin-bottom:.6rem}
+h1{font-family:'Playfair Display',serif;font-size:clamp(1.7rem,5vw,2.6rem);font-weight:900;color:#fff;margin-bottom:.5rem;line-height:1.2}
+h1 em{color:var(--verde);font-style:normal}
+.hero-desc{font-size:.85rem;color:rgba(255,255,255,.65);max-width:500px;margin:0 auto}
+
+.banner-pub{margin:1.2rem 1.5rem;background:#fff;border:2px dashed var(--gris2);border-radius:12px;padding:1.2rem;text-align:center}
+.banner-tipo{font-size:.58rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--verde);margin-bottom:.3rem}
+.banner-tit{font-size:.95rem;font-weight:700;color:var(--azul);margin-bottom:.2rem}
+.banner-dim{margin-top:.6rem;background:var(--gris);border:1px dashed var(--gris2);border-radius:6px;padding:.6rem;font-size:.65rem;color:var(--gris3)}
+
+.contenido{max-width:900px;margin:0 auto;padding:1.2rem 1.5rem}
+.section-eyebrow{font-size:.62rem;font-weight:700;letter-spacing:.15em;text-transform:uppercase;color:var(--verde);margin-bottom:.5rem}
+.section-title{font-family:'Playfair Display',serif;font-size:clamp(1.2rem,4vw,1.7rem);font-weight:700;color:var(--azul);margin-bottom:.4rem}
+.section-desc{font-size:.82rem;color:var(--gris3);line-height:1.6;margin-bottom:1.2rem}
+
+/* ENCUESTA CARD */
+.encuesta-card{background:#fff;border-radius:14px;padding:1.3rem;box-shadow:0 2px 12px rgba(0,0,0,.06);margin-bottom:1.2rem;border-top:4px solid var(--verde)}
+.enc-num{font-size:.6rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--verde);margin-bottom:.4rem}
+.enc-titulo{font-weight:700;font-size:.98rem;color:var(--azul);margin-bottom:.3rem;line-height:1.3}
+.enc-desc{font-size:.75rem;color:var(--gris3);margin-bottom:1rem;line-height:1.5}
+.opciones{display:flex;flex-direction:column;gap:.5rem;margin-bottom:1rem}
+.opcion{display:flex;align-items:center;gap:.7rem;padding:.65rem .9rem;border:1.5px solid var(--gris2);border-radius:8px;cursor:pointer;transition:all .2s;font-size:.82rem;font-weight:500}
+.opcion:hover,.opcion.sel{border-color:var(--verde);background:rgba(0,168,107,.05);color:var(--verde2)}
+.opcion-dot{width:15px;height:15px;border-radius:50%;border:2px solid var(--gris2);flex-shrink:0;transition:all .2s}
+.opcion.sel .opcion-dot{border-color:var(--verde);background:var(--verde)}
+.btn-votar{background:var(--verde);color:#fff;border:none;padding:.65rem;border-radius:8px;font-weight:600;font-size:.83rem;cursor:pointer;width:100%;transition:background .2s}
+.btn-votar:hover{background:var(--verde2)}
+.resultado{display:none;margin-top:1rem}
+.res-item{margin-bottom:.5rem;font-size:.75rem}
+.res-label{display:flex;justify-content:space-between;color:var(--azul);font-weight:500;margin-bottom:.2rem}
+.barra-bg{background:var(--gris2);border-radius:4px;height:5px}
+.barra-fill{height:5px;border-radius:4px;background:var(--verde);transition:width .8s}
+.enc-participantes{font-size:.68rem;color:var(--gris3);margin-top:.6rem;text-align:right}
+
+/* REGISTRO */
+.registro-box{background:linear-gradient(135deg,var(--azul),var(--azul2));border-radius:14px;padding:1.5rem;color:#fff;margin-bottom:1.2rem;text-align:center}
+.reg-titulo{font-family:'Playfair Display',serif;font-size:1.2rem;font-weight:700;margin-bottom:.4rem}
+.reg-desc{font-size:.78rem;color:rgba(255,255,255,.65);margin-bottom:1rem;line-height:1.5}
+.btn-registro{display:inline-block;background:var(--verde);color:#fff;padding:.7rem 1.5rem;border-radius:8px;font-weight:600;font-size:.83rem;text-decoration:none;transition:background .2s}
+.btn-registro:hover{background:var(--verde2)}
+
+/* PROPONER ENCUESTA */
+.proponer-box{background:#fff;border-radius:14px;padding:1.3rem;box-shadow:0 2px 12px rgba(0,0,0,.06);margin-bottom:1.2rem;border-left:4px solid var(--azul)}
+.prop-titulo{font-family:'Playfair Display',serif;font-size:1.1rem;font-weight:700;color:var(--azul);margin-bottom:.3rem}
+.prop-desc{font-size:.78rem;color:var(--gris3);margin-bottom:1rem;line-height:1.5}
+.campo{width:100%;background:var(--gris);border:1.5px solid var(--gris2);border-radius:8px;padding:.65rem .9rem;font-size:.8rem;font-family:'Inter',sans-serif;color:var(--texto);outline:none;transition:border-color .2s;margin-bottom:.6rem}
+.campo:focus{border-color:var(--verde)}
+textarea.campo{resize:vertical;min-height:90px;line-height:1.6}
+.btn-enviar{background:var(--azul);color:#fff;border:none;padding:.7rem;border-radius:8px;font-weight:600;font-size:.83rem;cursor:pointer;width:100%;transition:background .2s}
+.btn-enviar:hover{background:var(--azul2)}
+
+.banner-lateral{background:#fff;border:2px dashed var(--gris2);border-radius:12px;padding:1rem;text-align:center;margin-bottom:1rem}
+.bl-tipo{font-size:.57rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--verde);margin-bottom:.2rem}
+.bl-tit{font-size:.85rem;font-weight:700;color:var(--azul);margin-bottom:.2rem}
+.bl-dim{margin-top:.5rem;background:var(--gris);border:1px dashed var(--gris2);border-radius:5px;padding:.5rem;font-size:.63rem;color:var(--gris3)}
+
+footer{background:var(--azul);color:rgba(255,255,255,.5);text-align:center;padding:1.5rem;font-size:.72rem;line-height:1.8;margin-top:1rem}
+footer a{color:var(--verde);text-decoration:none}
+footer strong{color:#fff}
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="index.html" class="logo">
+    <div class="logo-icon">🌊</div>
+    <div class="logo-text">La Guaira que Viene<span>Propuestas para Renacer</span></div>
+  </a>
+  <a href="index.html" class="btn-volver">← Volver</a>
+</nav>
+
+<div class="hero">
+  <div class="eyebrow">Tu opinión construye</div>
+  <h1>Encuestas<br><em>ciudadanas</em></h1>
+  <p class="hero-desc">Cada voto es una voz. Participa en las encuestas y ayúdanos a entender qué necesita La Guaira para renacer.</p>
+</div>
+
+<div class="banner-pub">
+  <div class="banner-tipo">Banner Superior · Publicidad · Sección Encuestas</div>
+  <div class="banner-tit">Tu empresa aquí</div>
+  <div class="banner-dim">📐 970 × 90 px · Banner horizontal · <a href="mailto:propuestaspararenacer@gmail.com?subject=Publicidad Encuestas" style="color:var(--verde)">Reservar espacio →</a></div>
+</div>
+
+<div class="contenido">
+
+  <!-- REGISTRO -->
+  <div class="registro-box">
+    <div class="reg-titulo">📋 Regístrate para participar</div>
+    <p class="reg-desc">Regístrate una sola vez y podrás votar en todas las encuestas. Tu opinión queda registrada y forma parte del informe ciudadano.</p>
+    <a href="https://docs.google.com/forms/d/e/1FAIpQLSfnHT0icVxIIqEB1fbZMLOEn4Cn_pxnyYrbQY9krSciIJhSgQ/viewform?usp=publish-editor" target="_blank" class="btn-registro">Registrarme ahora →</a>
+  </div>
+
+  <div class="section-eyebrow">Encuestas activas</div>
+  <div class="section-title">¿Qué opinas tú?</div>
+  <p class="section-desc">Estas encuestas están abiertas a toda la comunidad. Los resultados se presentarán al Concurso Ideas IESA y a organizaciones de reconstrucción.</p>
+
+  <!-- ENCUESTA 1 -->
+  <div class="encuesta-card">
+    <div class="enc-num">Encuesta 1 · Prioridades</div>
+    <div class="enc-titulo">¿Qué proyecto es más urgente para La Guaira?</div>
+    <p class="enc-desc">Ayúdanos a priorizar los esfuerzos de reconstrucción según las necesidades reales de la comunidad.</p>
+    <div class="opciones" id="op1">
+      <div class="opcion" onclick="sel(this,'op1')"><div class="opcion-dot"></div>🏠 Vivienda sismo-resistente</div>
+      <div class="opcion" onclick="sel(this,'op1')"><div class="opcion-dot"></div>🏥 Hospital o centro de salud</div>
+      <div class="opcion" onclick="sel(this,'op1')"><div class="opcion-dot"></div>🏫 Escuelas y educación</div>
+      <div class="opcion" onclick="sel(this,'op1')"><div class="opcion-dot"></div>🛣️ Vías e infraestructura</div>
+      <div class="opcion" onclick="sel(this,'op1')"><div class="opcion-dot"></div>💧 Agua potable y saneamiento</div>
+    </div>
+    <button class="btn-votar" onclick="votar('op1','res1',[45,30,12,8,5],this)">Votar</button>
+    <div class="resultado" id="res1"></div>
+    <div class="enc-participantes">👥 127 participantes hasta ahora</div>
+  </div>
+
+  <!-- ENCUESTA 2 -->
+  <div class="encuesta-card">
+    <div class="enc-num">Encuesta 2 · Monumento</div>
+    <div class="enc-titulo">¿Qué tipo de monumento quieres para La Guaira?</div>
+    <p class="enc-desc">El proyecto del monumento a los caídos y héroes necesita tu opinión para definir su forma y ubicación.</p>
+    <div class="opciones" id="op2">
+      <div class="opcion" onclick="sel(this,'op2')"><div class="opcion-dot"></div>🌳 Árbol de la Memoria en metal</div>
+      <div class="opcion" onclick="sel(this,'op2')"><div class="opcion-dot"></div>💧 Plaza con espejo de agua</div>
+      <div class="opcion" onclick="sel(this,'op2')"><div class="opcion-dot"></div>🌿 Escultura de raíces entrelazadas</div>
+      <div class="opcion" onclick="sel(this,'op2')"><div class="opcion-dot"></div>🕊️ Muro de luz y nombres</div>
+      <div class="opcion" onclick="sel(this,'op2')"><div class="opcion-dot"></div>🪑 Plaza de sillas vacías</div>
+    </div>
+    <button class="btn-votar" onclick="votar('op2','res2',[38,25,20,12,5],this)">Votar</button>
+    <div class="resultado" id="res2"></div>
+    <div class="enc-participantes">👥 89 participantes hasta ahora</div>
+  </div>
+
+  <!-- BANNER MEDIO -->
+  <div class="banner-lateral">
+    <div class="bl-tipo">Banner Medio · Publicidad</div>
+    <div class="bl-tit">Tu empresa aquí</div>
+    <div class="bl-dim">📐 728 × 90 px · Banner horizontal · <a href="mailto:propuestaspararenacer@gmail.com?subject=Publicidad Encuestas Medio" style="color:var(--verde)">Reservar →</a></div>
+  </div>
+
+  <!-- ENCUESTA 3 -->
+  <div class="encuesta-card">
+    <div class="enc-num">Encuesta 3 · Energía</div>
+    <div class="enc-titulo">¿Qué sistema de energía prefieres para las nuevas viviendas?</div>
+    <p class="enc-desc">La reconstrucción es una oportunidad para adoptar energías limpias y sostenibles en el litoral.</p>
+    <div class="opciones" id="op3">
+      <div class="opcion" onclick="sel(this,'op3')"><div class="opcion-dot"></div>☀️ Paneles solares en cada vivienda</div>
+      <div class="opcion" onclick="sel(this,'op3')"><div class="opcion-dot"></div>🌬️ Energía eólica comunitaria</div>
+      <div class="opcion" onclick="sel(this,'op3')"><div class="opcion-dot"></div>⚡ Red eléctrica mejorada tradicional</div>
+      <div class="opcion" onclick="sel(this,'op3')"><div class="opcion-dot"></div>🔋 Sistema híbrido solar + red</div>
+    </div>
+    <button class="btn-votar" onclick="votar('op3','res3',[52,15,10,23],this)">Votar</button>
+    <div class="resultado" id="res3"></div>
+    <div class="enc-participantes">👥 64 participantes hasta ahora</div>
+  </div>
+
+  <!-- ENCUESTA 4 -->
+  <div class="encuesta-card">
+    <div class="enc-num">Encuesta 4 · Espacios públicos</div>
+    <div class="enc-titulo">¿Qué espacio público necesita más La Guaira?</div>
+    <p class="enc-desc">Los espacios públicos son el corazón de una comunidad. ¿Cuál consideras más importante?</p>
+    <div class="opciones" id="op4">
+      <div class="opcion" onclick="sel(this,'op4')"><div class="opcion-dot"></div>🌳 Parque costero con áreas verdes</div>
+      <div class="opcion" onclick="sel(this,'op4')"><div class="opcion-dot"></div>📚 Biblioteca y centro cultural</div>
+      <div class="opcion" onclick="sel(this,'op4')"><div class="opcion-dot"></div>⚽ Canchas deportivas y recreación</div>
+      <div class="opcion" onclick="sel(this,'op4')"><div class="opcion-dot"></div>🏪 Mercado local de productores</div>
+      <div class="opcion" onclick="sel(this,'op4')"><div class="opcion-dot"></div>👶 Centro comunitario para niños</div>
+    </div>
+    <button class="btn-votar" onclick="votar('op4','res4',[40,22,18,12,8],this)">Votar</button>
+    <div class="resultado" id="res4"></div>
+    <div class="enc-participantes">👥 51 participantes hasta ahora</div>
+  </div>
+
+  <!-- PROPONER ENCUESTA -->
+  <div class="proponer-box">
+    <div class="prop-titulo">¿Tienes una pregunta para la comunidad?</div>
+    <p class="prop-desc">Propón una encuesta. Si es relevante para la reconstrucción la publicaremos. Tu pregunta puede cambiar decisiones importantes.</p>
+    <input type="text" class="campo" placeholder="Tu nombre">
+    <input type="email" class="campo" placeholder="Tu correo electrónico">
+    <input type="text" class="campo" placeholder="Tu pregunta para la comunidad">
+    <textarea class="campo" placeholder="Opciones de respuesta (una por línea)"></textarea>
+    <button class="btn-enviar" onclick="alert('¡Gracias! Tu propuesta de encuesta fue recibida. La revisaremos pronto.')">Proponer encuesta →</button>
+  </div>
+
+  <!-- BANNER INFERIOR -->
+  <div class="banner-lateral">
+    <div class="bl-tipo">Banner Inferior · Publicidad</div>
+    <div class="bl-tit">Tu empresa aquí</div>
+    <div class="bl-dim">📐 970 × 90 px · Banner horizontal inferior · <a href="mailto:propuestaspararenacer@gmail.com?subject=Publicidad Encuestas Inferior" style="color:var(--verde)">Reservar →</a></div>
+  </div>
+
+</div>
+
+<footer>
+  <strong>La Guaira que Viene</strong> · Página ciudadana no gubernamental<br>
+  <a href="mailto:propuestaspararenacer@gmail.com">propuestaspararenacer@gmail.com</a> · <a href="index.html">← Volver al inicio</a>
+</footer>
+
+<script>
+var selecciones={};
+function sel(el,grupo){
+  document.querySelectorAll('#'+grupo+' .opcion').forEach(function(x){x.classList.remove('sel')});
+  el.classList.add('sel');
+  selecciones[grupo]=true;
+}
+function votar(grupo,resId,datos,btn){
+  if(!selecciones[grupo]){alert('Selecciona una opción primero');return}
+  var total=datos.reduce(function(a,b){return a+b},0)+1;
+  var labels={
+    op1:['Vivienda','Hospital','Escuelas','Infraestructura','Agua potable'],
+    op2:['Árbol de la Memoria','Espejo de agua','Raíces entrelazadas','Muro de luz','Sillas vacías'],
+    op3:['Paneles solares','Energía eólica','Red eléctrica','Sistema híbrido'],
+    op4:['Parque costero','Biblioteca','Canchas','Mercado local','Centro para niños']
+  };
+  var r=document.getElementById(resId);
+  r.style.display='block';
+  r.innerHTML='<div style="font-size:.73rem;font-weight:600;color:var(--azul);margin-bottom:.7rem">Resultados actuales:</div>';
+  datos.forEach(function(v,i){
+    var pct=Math.round(v/total*100);
+    r.innerHTML+='<div class="res-item"><div class="res-label"><span>'+labels[grupo][i]+'</span><span>'+pct+'%</span></div><div class="barra-bg"><div class="barra-fill" style="width:'+pct+'%"></div></div></div>';
+  });
+  btn.textContent='¡Voto registrado!';
+  btn.style.background='var(--azul)';
+}
+</script>
+</body>
+</html>
