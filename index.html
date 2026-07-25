@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+ <!DOCTYPE html>
 <html lang="es">
 <head>
 <meta charset="UTF-8">
@@ -27,6 +27,14 @@ nav{position:sticky;top:0;z-index:100;background:rgba(10,37,64,.97);backdrop-fil
 .btn-participa{background:var(--verde);color:#fff;border:none;padding:.45rem 1.1rem;border-radius:6px;font-size:.78rem;font-weight:600;cursor:pointer;text-decoration:none;transition:background .2s}
 .btn-participa:hover{background:var(--verde2)}
 @media(min-width:768px){.nav-links{display:flex}}
+.menu-btn{background:none;border:none;cursor:pointer;display:flex;flex-direction:column;gap:5px;padding:4px;margin-right:.5rem}
+.menu-btn span{display:block;width:22px;height:2px;background:#fff;border-radius:2px;transition:all .3s}
+@media(min-width:768px){.menu-btn{display:none}}
+.nav-mobile{display:none;position:fixed;top:60px;left:0;right:0;background:rgba(10,37,64,.98);padding:1rem 1.5rem;z-index:99;border-bottom:1px solid rgba(255,255,255,.1);flex-direction:column;gap:.2rem}
+.nav-mobile.open{display:flex}
+.nav-mobile a{color:rgba(255,255,255,.8);text-decoration:none;font-size:.85rem;font-weight:500;padding:.6rem 0;border-bottom:1px solid rgba(255,255,255,.07);transition:color .2s}
+.nav-mobile a:hover{color:#fff}
+.nav-mobile a:last-child{border-bottom:none}
 
 /* HERO */
 .hero{background:linear-gradient(135deg,var(--azul) 0%,var(--azul2) 60%,#0D3B6E 100%);min-height:90vh;display:flex;flex-direction:column;justify-content:center;padding:4rem 1.5rem 3rem;position:relative;overflow:hidden}
@@ -230,14 +238,33 @@ footer{background:#06172A;color:rgba(255,255,255,.6);padding:2.5rem 1.5rem 1.5re
   </div>
   <div class="nav-links">
     <a href="#encuesta">Inicio</a>
+    <a href="noticias.html">Noticias</a>
+    <a href="encuestas.html">Encuestas</a>
     <a href="#proyectos">Proyectos</a>
     <a href="#mapa">Zonas</a>
     <a href="#ideas">Ideas</a>
+    <a href="heroes.html">Héroes</a>
     <a href="#patrocinadores">Patrocinadores</a>
     <a href="#footer">Contacto</a>
   </div>
-  <a href="https://docs.google.com/forms/d/e/1FAIpQLSfnHT0icVxIIqEB1fbZMLOEn4Cn_pxnyYrbQY9krSciIJhSgQ/viewform?usp=publish-editor" target="_blank" class="btn-participa">Participa</a>
+  <div style="display:flex;align-items:center;gap:.5rem">
+    <button class="menu-btn" onclick="toggleMenu()" aria-label="Menú">
+      <span></span><span></span><span></span>
+    </button>
+    <a href="https://docs.google.com/forms/d/e/1FAIpQLSfnHT0icVxIIqEB1fbZMLOEn4Cn_pxnyYrbQY9krSciIJhSgQ/viewform?usp=publish-editor" target="_blank" class="btn-participa">Participa</a>
+  </div>
 </nav>
+<div class="nav-mobile" id="navMobile">
+  <a href="#encuesta" onclick="closeMenu()">🏠 Inicio</a>
+  <a href="noticias.html">📰 Noticias</a>
+  <a href="encuestas.html">📊 Encuestas</a>
+  <a href="#proyectos" onclick="closeMenu()">🏗️ Proyectos</a>
+  <a href="#mapa" onclick="closeMenu()">🗺️ Zonas</a>
+  <a href="#ideas" onclick="closeMenu()">💡 Ideas Ciudadanas</a>
+  <a href="heroes.html">🦸 Héroes y Sobrevivientes</a>
+  <a href="#patrocinadores" onclick="closeMenu()">🤝 Patrocinadores</a>
+  <a href="#footer" onclick="closeMenu()">✉️ Contacto</a>
+</div>
 
 <!-- HERO -->
 <section class="hero">
@@ -672,6 +699,9 @@ function votar(){
   });
   document.querySelector('.btn-votar').textContent='¡Voto registrado! Votar de nuevo';
 }
+// Menú móvil
+function toggleMenu(){document.getElementById('navMobile').classList.toggle('open')}
+function closeMenu(){document.getElementById('navMobile').classList.remove('open')}
 // Zonas
 function toggleZC(id){
   var z=document.getElementById(id);
@@ -682,3 +712,4 @@ function toggleZC(id){
 </script>
 </body>
 </html>
+  
