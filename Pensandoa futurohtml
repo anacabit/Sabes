@@ -8,7 +8,7 @@
 <style>
 :root {
   --azul:#0A2540; --azul2:#1A3A5C; --verde:#00A86B; --verde2:#007A4D;
-  --gris:#F4F6F9; --gris2:#E8ECF0; --gris3:#8A9BB0; --blanco:#FFFFFF;
+  --gris:#F4F6F9; --gris2:#E8EC0; --gris3:#8A9BB0; --blanco:#FFFFFF;
   --oro:#C9A84C; --plata:#8A9BB0; --texto:#1A2332;
 }
 *{box-sizing:border-box;margin:0;padding:0}
